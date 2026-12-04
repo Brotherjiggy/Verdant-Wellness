@@ -1,202 +1,544 @@
+// ============================================
+// VERDANT — EDITORIAL WELLNESS STOREFRONT
+// ============================================
+
 const products = [
-  {id:1,name:'Daily Greens Blend',category:'Daily wellness',price:32,oldPrice:38,tag:'BESTSELLER',rating:'4.9',reviews:128,desc:'A simple greens ritual for your everyday routine.',kind:'jar',tone:'green',label:'DAILY GREENS',size:'30 servings'},
-  {id:2,name:'Calm Evening Blend',category:'Rest & reset',price:28,rating:'4.8',reviews:86,desc:'A gentle wind-down addition to your evening.',kind:'pouch',tone:'peach',label:'CALM BLEND',size:'20 servings'},
-  {id:3,name:'Daily Hydration Mix',category:'Daily wellness',price:24,rating:'4.9',reviews:74,desc:'An easy-to-mix hydration companion.',kind:'pouch',tone:'sand',label:'HYDRATE',size:'15 sachets'},
-  {id:4,name:'Botanical Face Oil',category:'Skin & care',price:36,rating:'4.7',reviews:52,desc:'A lightweight oil for a considered care ritual.',kind:'oil',tone:'peach',label:'GLOW OIL',size:'30 ml'},
-  {id:5,name:'Rest Ritual Tea',category:'Rest & reset',price:19,rating:'4.8',reviews:93,desc:'A comforting herbal tea for slower moments.',kind:'jar',tone:'lilac',label:'REST RITUAL',size:'20 tea bags'},
-  {id:6,name:'Daily Vitamin Essentials',category:'Daily wellness',price:26,rating:'4.6',reviews:61,desc:'A straightforward addition to your daily routine.',kind:'jar',tone:'green',label:'DAILY',size:'60 capsules'},
-  {id:7,name:'Nourish Hand Cream',category:'Skin & care',price:18,rating:'4.9',reviews:47,desc:'A rich, comforting hand-care essential.',kind:'tube',tone:'lilac',label:'NOURISH',size:'75 ml'},
-  {id:8,name:'Pure Collagen Sachets',category:'Daily wellness',price:42,rating:'4.8',reviews:112,desc:'Convenient single-serve sachets for your routine.',kind:'pouch',tone:'sand',label:'PURE',size:'30 sachets'}
+  {
+    id: 1,
+    name: 'Daily Greens Blend',
+    category: 'Daily wellness',
+    price: 32,
+    oldPrice: 38,
+    tag: 'BESTSELLER',
+    rating: '4.9',
+    reviews: 128,
+    desc: 'A simple greens ritual for your everyday routine.',
+    photo: 'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    id: 2,
+    name: 'Calm Evening Blend',
+    category: 'Rest & reset',
+    price: 28,
+    rating: '4.8',
+    reviews: 86,
+    desc: 'A gentle wind-down addition to your evening.',
+    photo: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    id: 3,
+    name: 'Daily Hydration Mix',
+    category: 'Daily wellness',
+    price: 24,
+    rating: '4.9',
+    reviews: 74,
+    desc: 'An easy-to-mix hydration companion.',
+    photo: 'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    id: 4,
+    name: 'Botanical Face Oil',
+    category: 'Skin & care',
+    price: 36,
+    rating: '4.7',
+    reviews: 52,
+    desc: 'A lightweight oil for a considered care ritual.',
+    photo: 'https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    id: 5,
+    name: 'Rest Ritual Tea',
+    category: 'Rest & reset',
+    price: 19,
+    rating: '4.8',
+    reviews: 93,
+    desc: 'A comforting herbal tea for slower moments.',
+    photo: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    id: 6,
+    name: 'Daily Vitamin Essentials',
+    category: 'Daily wellness',
+    price: 26,
+    rating: '4.6',
+    reviews: 61,
+    desc: 'A straightforward addition to your daily routine.',
+    photo: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    id: 7,
+    name: 'Nourish Hand Cream',
+    category: 'Skin & care',
+    price: 18,
+    rating: '4.9',
+    reviews: 47,
+    desc: 'A rich, comforting hand-care essential.',
+    photo: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    id: 8,
+    name: 'Pure Collagen Sachets',
+    category: 'Daily wellness',
+    price: 42,
+    rating: '4.8',
+    reviews: 112,
+    desc: 'Convenient single-serve sachets for your routine.',
+    photo: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85'
+  }
 ];
 
-const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+// ============================================
+// BASIC HELPERS
+// ============================================
+
+const money = n =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD'
+  }).format(n);
+
 const $ = id => document.getElementById(id);
 
-let cart = JSON.parse(localStorage.getItem('verdant-cart') || '[]');
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+// ============================================
+// APPLICATION STATE
+// ============================================
+
+let cart = readStorage('verdant-cart', []);
+
+if (!Array.isArray(cart)) cart = [];
+
+cart = cart.filter(item =>
+  products.some(product => product.id === item.id) &&
+  Number.isFinite(item.qty) &&
+  item.qty > 0
+);
+
 let activeFilter = 'All';
 let searchTerm = '';
 let slideIndex = 0;
 let slideTimer;
-let lastOrder = null;
 
-function productVisual(p){
-  return `<div class="product-visual ${p.kind}">
-    <small>VERDANT</small>
-    <b>${p.label.replace(' ','<br>')}</b>
-    <span>${p.size}</span>
-  </div>`;
+let lastOrder = readStorage('verdant-last-order', null);
+
+// ============================================
+// PRODUCT PHOTOGRAPHY
+// ============================================
+
+function productVisual(product) {
+  return `
+    <img
+      class="product-photo"
+      src="${product.photo}"
+      alt="${product.name} product photograph"
+      loading="lazy"
+      onerror="this.style.display='none'"
+    >
+  `;
 }
 
-function renderProducts(){
-  let list = products.filter(p =>
-    (activeFilter==='All'||p.category===activeFilter) &&
-    (p.name+' '+p.category+' '+p.desc)
+// ============================================
+// PRODUCT DISPLAY
+// ============================================
+
+function renderProducts() {
+
+  let list = products.filter(product => {
+
+    const matchesCategory =
+      activeFilter === 'All' ||
+      product.category === activeFilter;
+
+    const matchesSearch =
+      (
+        product.name +
+        ' ' +
+        product.category +
+        ' ' +
+        product.desc
+      )
       .toLowerCase()
-      .includes(searchTerm.toLowerCase())
+      .includes(searchTerm.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const sort = $('sortSelect')?.value;
+
+  if (sort === 'price-low') {
+    list.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === 'price-high') {
+    list.sort((a, b) => b.price - a.price);
+  }
+
+  if (sort === 'name') {
+    list.sort((a, b) =>
+      a.name.localeCompare(b.name)
+    );
+  }
+
+  $('productGrid').innerHTML = list.length
+
+    ? list.map(product => `
+
+      <article class="product-card">
+
+        <div class="product-image">
+
+          ${
+            product.tag
+              ? `<span class="product-badge">${product.tag}</span>`
+              : ''
+          }
+
+          ${productVisual(product)}
+
+          <button
+            class="quick-add"
+            data-add="${product.id}"
+          >
+            Quick add +
+          </button>
+
+        </div>
+
+        <div class="product-info">
+
+          <div class="product-meta">
+
+            <span class="product-category">
+              ${product.category}
+            </span>
+
+            <span class="rating">
+              ★ ${product.rating}
+              <span style="color:#a0a99f">
+                (${product.reviews})
+              </span>
+            </span>
+
+          </div>
+
+          <h3 class="product-title">
+            ${product.name}
+          </h3>
+
+          <p class="product-description">
+            ${product.desc}
+          </p>
+
+          <div class="product-price">
+
+            ${money(product.price)}
+
+            ${
+              product.oldPrice
+                ? `
+                  <del style="color:#a5aea4;font-weight:400;margin-left:5px">
+                    ${money(product.oldPrice)}
+                  </del>
+                `
+                : ''
+            }
+
+          </div>
+
+        </div>
+
+      </article>
+
+    `).join('')
+
+    : `
+      <p class="empty-results">
+        No products match that search. Try another term.
+      </p>
+    `;
+}
+
+// ============================================
+// SHOPPING CART STORAGE
+// ============================================
+
+function saveCart() {
+
+  localStorage.setItem(
+    'verdant-cart',
+    JSON.stringify(cart)
   );
 
-  const sort=$('sortSelect')?.value;
-
-  if(sort==='price-low')list.sort((a,b)=>a.price-b.price);
-  if(sort==='price-high')list.sort((a,b)=>b.price-a.price);
-  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
-
-  $('productGrid').innerHTML=list.length
-    ?list.map(p=>`
-      <article class="product-card">
-        <div class="product-image ${p.tone}">
-          ${p.tag?`<span class="product-badge">${p.tag}</span>`:''}
-          ${productVisual(p)}
-          <button class="quick-add" data-add="${p.id}">Quick add +</button>
-        </div>
-        <div class="product-info">
-          <div class="product-meta">
-            <span class="product-category">${p.category}</span>
-            <span class="rating">★ ${p.rating}
-              <span style="color:#a0a99f">(${p.reviews})</span>
-            </span>
-          </div>
-          <h3 class="product-title">${p.name}</h3>
-          <p class="product-description">${p.desc}</p>
-          <div class="product-price">
-            ${money(p.price)}
-            ${p.oldPrice?`<del style="color:#a5aea4;font-weight:400;margin-left:5px">${money(p.oldPrice)}</del>`:''}
-          </div>
-        </div>
-      </article>
-    `).join('')
-    :'<p class="empty-results">No products match that search. Try another term.</p>';
-}
-
-function saveCart(){
-  localStorage.setItem('verdant-cart',JSON.stringify(cart));
   renderCart();
 }
 
-function addToCart(id){
-  const item=cart.find(x=>x.id===id);
+// ============================================
+// ADD PRODUCT TO CART
+// ============================================
 
-  if(item)item.qty++;
-  else cart.push({id,qty:1});
+function addToCart(id) {
+
+  const item = cart.find(x => x.id === id);
+
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({
+      id,
+      qty: 1
+    });
+  }
 
   saveCart();
+
   showToast('Added to your bag');
 }
 
-function changeQty(id,delta){
-  const item=cart.find(x=>x.id===id);
+// ============================================
+// CHANGE PRODUCT QUANTITY
+// ============================================
 
-  if(!item)return;
+function changeQty(id, delta) {
 
-  item.qty+=delta;
+  const item = cart.find(x => x.id === id);
 
-  if(item.qty<=0)
-    cart=cart.filter(x=>x.id!==id);
+  if (!item) return;
+
+  item.qty += delta;
+
+  if (item.qty <= 0) {
+    cart = cart.filter(x => x.id !== id);
+  }
 
   saveCart();
 }
 
-function cartTotal(){
-  return cart.reduce(
-    (sum,item)=>
-      sum+products.find(p=>p.id===item.id).price*item.qty,
+// ============================================
+// CART TOTAL
+// ============================================
+
+function cartTotal() {
+
+  return cart.reduce((sum, item) => {
+
+    const product = products.find(
+      p => p.id === item.id
+    );
+
+    return sum + product.price * item.qty;
+
+  }, 0);
+}
+
+// ============================================
+// RENDER SHOPPING CART
+// ============================================
+
+function renderCart() {
+
+  const count = cart.reduce(
+    (total, item) => total + item.qty,
     0
+  );
+
+  $('cartCount').textContent = count;
+
+  $('drawerCount').textContent = `(${count})`;
+
+  $('cartItems').innerHTML = cart.map(item => {
+
+    const product = products.find(
+      p => p.id === item.id
+    );
+
+    return `
+
+      <div class="cart-line">
+
+        <div class="cart-thumb">
+          ${productVisual(product)}
+        </div>
+
+        <div>
+
+          <h4>${product.name}</h4>
+
+          <p>${money(product.price)}</p>
+
+          <div class="qty-control">
+
+            <button
+              data-qty="${product.id}"
+              data-delta="-1"
+              aria-label="Decrease quantity"
+            >
+              −
+            </button>
+
+            <span>${item.qty}</span>
+
+            <button
+              data-qty="${product.id}"
+              data-delta="1"
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+
+          </div>
+
+        </div>
+
+        <strong>
+          ${money(product.price * item.qty)}
+        </strong>
+
+      </div>
+
+    `;
+
+  }).join('');
+
+  $('cartEmpty').style.display =
+    count ? 'none' : 'block';
+
+  $('cartSummary').style.display =
+    count ? 'block' : 'none';
+
+  $('cartSubtotal').textContent =
+    money(cartTotal());
+
+  $('checkoutTotal').textContent =
+    money(cartTotal());
+}
+
+// ============================================
+// CART DRAWER
+// ============================================
+
+function openCart() {
+
+  $('cartDrawer').classList.add('open');
+
+  $('drawerBackdrop').classList.add('open');
+
+  $('cartDrawer').setAttribute(
+    'aria-hidden',
+    'false'
   );
 }
 
-function renderCart(){
-  const count=cart.reduce((n,i)=>n+i.qty,0);
+function closeCart() {
 
-  $('cartCount').textContent=count;
-  $('drawerCount').textContent=`(${count})`;
-
-  $('cartItems').innerHTML=cart.map(i=>{
-    const p=products.find(x=>x.id===i.id);
-
-    return `
-      <div class="cart-line">
-        <div class="cart-thumb">${productVisual(p)}</div>
-        <div>
-          <h4>${p.name}</h4>
-          <p>${money(p.price)}</p>
-          <div class="qty-control">
-            <button data-qty="${p.id}" data-delta="-1" aria-label="Decrease quantity">−</button>
-            <span>${i.qty}</span>
-            <button data-qty="${p.id}" data-delta="1" aria-label="Increase quantity">+</button>
-          </div>
-        </div>
-        <strong>${money(p.price*i.qty)}</strong>
-      </div>
-    `;
-  }).join('');
-
-  $('cartEmpty').style.display=count?'none':'block';
-  $('cartSummary').style.display=count?'block':'none';
-  $('cartSubtotal').textContent=money(cartTotal());
-  $('checkoutTotal').textContent=money(cartTotal());
-}
-
-function openCart(){
-  $('cartDrawer').classList.add('open');
-  $('drawerBackdrop').classList.add('open');
-  $('cartDrawer').setAttribute('aria-hidden','false');
-}
-
-function closeCart(){
   $('cartDrawer').classList.remove('open');
+
   $('drawerBackdrop').classList.remove('open');
-  $('cartDrawer').setAttribute('aria-hidden','true');
+
+  $('cartDrawer').setAttribute(
+    'aria-hidden',
+    'true'
+  );
 }
 
-function showToast(message){
-  $('toast').textContent=message;
+// ============================================
+// NOTIFICATION MESSAGE
+// ============================================
+
+function showToast(message) {
+
+  $('toast').textContent = message;
+
   $('toast').classList.add('show');
 
   clearTimeout(showToast.timer);
 
-  showToast.timer=setTimeout(
-    ()=>$('toast').classList.remove('show'),
-    2300
-  );
+  showToast.timer = setTimeout(() => {
+
+    $('toast').classList.remove('show');
+
+  }, 2300);
 }
 
-function showSlide(index){
-  const slides=[...document.querySelectorAll('.hero-slide')];
+// ============================================
+// HERO SLIDESHOW
+// ============================================
 
-  slideIndex=(index+slides.length)%slides.length;
+function showSlide(index) {
 
-  slides.forEach((s,i)=>
-    s.classList.toggle('active',i===slideIndex)
-  );
+  const slides = [
+    ...document.querySelectorAll('.hero-slide')
+  ];
 
-  [...$('slideDots').children].forEach((d,i)=>
-    d.classList.toggle('active',i===slideIndex)
-  );
+  slideIndex =
+    (index + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+
+    slide.classList.toggle(
+      'active',
+      i === slideIndex
+    );
+
+  });
+
+  [...$('slideDots').children].forEach((dot, i) => {
+
+    dot.classList.toggle(
+      'active',
+      i === slideIndex
+    );
+
+  });
 }
 
-function startSlides(){
+function startSlides() {
+
   clearInterval(slideTimer);
 
-  slideTimer=setInterval(
-    ()=>showSlide(slideIndex+1),
-    5500
-  );
+  slideTimer = setInterval(() => {
+
+    showSlide(slideIndex + 1);
+
+  }, 5500);
 }
 
-function openModal(id){
+// ============================================
+// MODAL CONTROLS
+// ============================================
+
+function openModal(id) {
+
   $(id).classList.add('open');
-  document.body.style.overflow='hidden';
+
+  document.body.style.overflow = 'hidden';
 }
 
-function closeModal(id){
+function closeModal(id) {
+
   $(id).classList.remove('open');
 
-  if(!document.querySelector('.modal-backdrop.open'))
-    document.body.style.overflow='';
+  if (!document.querySelector('.modal-backdrop.open')) {
+
+    document.body.style.overflow = '';
+
+  }
 }
 
-function renderTracking(order){
-  const stages=[
+// ============================================
+// ORDER TRACKING DISPLAY
+// ============================================
+
+function renderTracking(order) {
+
+  const stages = [
     'Order confirmed',
     'Preparing your order',
     'On its way',
@@ -204,7 +546,7 @@ function renderTracking(order){
     'Delivered'
   ];
 
-  const descriptions=[
+  const descriptions = [
     'We have received your order.',
     'Your items are being carefully prepared.',
     'Your parcel has left our fulfilment centre.',
@@ -212,117 +554,219 @@ function renderTracking(order){
     'Your order has been delivered.'
   ];
 
-  const current=order.statusIndex;
+  const current = order.statusIndex;
 
-  $('trackingResult').innerHTML=`
+  $('trackingResult').innerHTML = `
+
     <div class="tracking-result-card">
+
       <div class="tracking-order-meta">
+
         <span>ORDER ${order.code}</span>
-        <span class="status-pill">${stages[current]}</span>
+
+        <span class="status-pill">
+          ${stages[current]}
+        </span>
+
       </div>
 
       <p style="font:600 15px var(--display);margin:14px 0 4px">
-        ${order.customer||'Your order'}
+
+        ${order.customer || 'Your order'}
+
       </p>
 
       <p style="font-size:10px;color:#8b978c;margin:0">
-        ${order.address||'Delivery details confirmed at checkout'}
+
+        ${order.address || 'Delivery details confirmed at checkout'}
+
       </p>
 
       <div class="tracking-timeline">
-        ${stages.map((s,i)=>`
-          <div class="timeline-step ${i<=current?'done':''}">
+
+        ${stages.map((stage, i) => `
+
+          <div class="timeline-step ${i <= current ? 'done' : ''}">
+
             <span class="timeline-dot"></span>
+
             <div>
-              <h4>${s}</h4>
-              <p>${i<=current?descriptions[i]:'Update pending'}</p>
+
+              <h4>${stage}</h4>
+
+              <p>
+                ${i <= current ? descriptions[i] : 'Update pending'}
+              </p>
+
             </div>
+
           </div>
+
         `).join('')}
+
       </div>
+
     </div>
+
   `;
 }
 
-// PRODUCT ADD TO CART
+// ============================================
+// PRODUCT ADD TO CART EVENT
+// ============================================
 
-$('productGrid').addEventListener('click',e=>{
-  const b=e.target.closest('[data-add]');
+$('productGrid').addEventListener('click', e => {
 
-  if(b)addToCart(Number(b.dataset.add));
+  const button = e.target.closest('[data-add]');
+
+  if (button) {
+
+    addToCart(Number(button.dataset.add));
+
+  }
+
 });
 
-// CART QUANTITY CONTROLS
+// ============================================
+// CART QUANTITY EVENTS
+// ============================================
 
-$('cartItems').addEventListener('click',e=>{
-  const b=e.target.closest('[data-qty]');
+$('cartItems').addEventListener('click', e => {
 
-  if(b)
+  const button = e.target.closest('[data-qty]');
+
+  if (button) {
+
     changeQty(
-      Number(b.dataset.qty),
-      Number(b.dataset.delta)
+      Number(button.dataset.qty),
+      Number(button.dataset.delta)
     );
+
+  }
+
 });
 
-// PRODUCT FILTERS
+// ============================================
+// PRODUCT CATEGORY FILTERS
+// ============================================
 
-$('filterPills').addEventListener('click',e=>{
-  const b=e.target.closest('[data-filter]');
+$('filterPills').addEventListener('click', e => {
 
-  if(!b)return;
+  const button = e.target.closest('[data-filter]');
 
-  activeFilter=b.dataset.filter;
+  if (!button) return;
 
-  document.querySelectorAll('.filter-pill').forEach(x=>
-    x.classList.toggle('active',x===b)
-  );
+  activeFilter = button.dataset.filter;
+
+  document.querySelectorAll('.filter-pill').forEach(item => {
+
+    item.classList.toggle(
+      'active',
+      item === button
+    );
+
+  });
 
   renderProducts();
+
 });
 
+// ============================================
 // PRODUCT SORTING
+// ============================================
 
-$('sortSelect').addEventListener('change',renderProducts);
+$('sortSelect').addEventListener(
+  'change',
+  renderProducts
+);
 
-// CART DRAWER
+// ============================================
+// CART BUTTON EVENTS
+// ============================================
 
-$('cartOpen').addEventListener('click',openCart);
-$('cartClose').addEventListener('click',closeCart);
-$('drawerBackdrop').addEventListener('click',closeCart);
-$('continueShopping').addEventListener('click',closeCart);
+$('cartOpen').addEventListener(
+  'click',
+  openCart
+);
 
-// CHECKOUT
+$('cartClose').addEventListener(
+  'click',
+  closeCart
+);
 
-$('checkoutOpen').addEventListener('click',()=>{
-  if(!cart.length)return;
+$('drawerBackdrop').addEventListener(
+  'click',
+  closeCart
+);
+
+$('continueShopping').addEventListener(
+  'click',
+  closeCart
+);
+
+// ============================================
+// CHECKOUT OPEN
+// ============================================
+
+$('checkoutOpen').addEventListener('click', () => {
+
+  if (!cart.length) return;
 
   closeCart();
+
   openModal('modalBackdrop');
+
 });
 
-$('checkoutClose').addEventListener('click',()=>{
+// ============================================
+// CHECKOUT CLOSE
+// ============================================
+
+$('checkoutClose').addEventListener('click', () => {
+
   closeModal('modalBackdrop');
+
 });
 
-$('modalBackdrop').addEventListener('click',e=>{
-  if(e.target===$('modalBackdrop'))
+$('modalBackdrop').addEventListener('click', e => {
+
+  if (e.target === $('modalBackdrop')) {
+
     closeModal('modalBackdrop');
+
+  }
+
 });
 
-$('checkoutForm').addEventListener('submit',e=>{
+// ============================================
+// CHECKOUT FORM SUBMISSION
+// ============================================
+
+$('checkoutForm').addEventListener('submit', e => {
+
   e.preventDefault();
 
-  const data=new FormData(e.currentTarget);
+  const data = new FormData(e.currentTarget);
 
-  const code='VRD-'+Math.floor(10000+Math.random()*89999);
+  const code =
+    'VRD-' + Math.floor(10000 + Math.random() * 89999);
 
-  lastOrder={
+  lastOrder = {
+
     code,
-    customer:`${data.get('firstName')} ${data.get('lastName')}`,
-    address:`${data.get('address')}, ${data.get('city')}`,
-    statusIndex:1,
-    items:[...cart],
-    total:cartTotal()
+
+    customer:
+      `${data.get('firstName')} ${data.get('lastName')}`,
+
+    address:
+      `${data.get('address')}, ${data.get('city')}`,
+
+    statusIndex: 1,
+
+    items: [...cart],
+
+    total: cartTotal()
+
   };
 
   localStorage.setItem(
@@ -330,7 +774,7 @@ $('checkoutForm').addEventListener('submit',e=>{
     JSON.stringify(lastOrder)
   );
 
-  cart=[];
+  cart = [];
 
   saveCart();
 
@@ -340,172 +784,271 @@ $('checkoutForm').addEventListener('submit',e=>{
 
   showToast(`Demo order placed · ${code}`);
 
-  setTimeout(()=>{
+  setTimeout(() => {
+
     renderTracking(lastOrder);
+
     openModal('trackingModalBackdrop');
-  },450);
+
+  }, 450);
+
 });
 
-// TRACKING MODAL
+// ============================================
+// TRACKING MODAL CLOSE
+// ============================================
 
-$('trackingClose').addEventListener('click',()=>{
+$('trackingClose').addEventListener('click', () => {
+
   closeModal('trackingModalBackdrop');
+
 });
 
-$('trackingModalBackdrop').addEventListener('click',e=>{
-  if(e.target===$('trackingModalBackdrop'))
+$('trackingModalBackdrop').addEventListener('click', e => {
+
+  if (e.target === $('trackingModalBackdrop')) {
+
     closeModal('trackingModalBackdrop');
+
+  }
+
 });
 
+// ============================================
 // TRACKING SEARCH
+// ============================================
 
-$('trackingForm').addEventListener('submit',e=>{
+$('trackingForm').addEventListener('submit', e => {
+
   e.preventDefault();
 
-  const code=$('trackingInput').value.trim().toUpperCase();
+  const code =
+    $('trackingInput').value.trim().toUpperCase();
 
-  let order=JSON.parse(
-    localStorage.getItem('verdant-last-order')||'null'
+  const order = readStorage(
+    'verdant-last-order',
+    null
   );
 
-  if(order&&order.code===code){
+  if (order && order.code === code) {
 
     renderTracking(order);
 
-  }else if(code==='VRD-10482'){
+  } else if (code === 'VRD-10482') {
 
     renderTracking({
+
       code,
-      customer:'Sample customer',
-      address:'Sample delivery address',
-      statusIndex:2
+
+      customer: 'Sample customer',
+
+      address: 'Sample delivery address',
+
+      statusIndex: 2
+
     });
 
-  }else{
+  } else {
 
-    $('trackingResult').innerHTML=`
+    $('trackingResult').innerHTML = `
+
       <div class="tracking-result-card">
+
         <h3 style="font:600 16px var(--display)">
+
           We couldn’t find that order.
+
         </h3>
 
         <p style="font-size:11px;color:#89958a;line-height:1.7">
+
           Check the number and try again. For this demo, use
+
           <b>VRD-10482</b> or the order number created at checkout.
+
         </p>
+
       </div>
+
     `;
+
   }
 
-  $('trackingTitle').innerHTML='Your order <em>update.</em>';
+  $('trackingTitle').innerHTML =
+    'Your order <em>update.</em>';
 
   openModal('trackingModalBackdrop');
+
 });
 
-// SEARCH
+// ============================================
+// SEARCH PANEL
+// ============================================
 
-$('searchToggle').addEventListener('click',()=>{
+$('searchToggle').addEventListener('click', () => {
+
   $('searchPanel').classList.add('open');
 
-  $('searchPanel').setAttribute('aria-hidden','false');
-
-  $('searchInput').focus();
-});
-
-$('searchClose').addEventListener('click',()=>{
-  $('searchPanel').classList.remove('open');
-
-  $('searchPanel').setAttribute('aria-hidden','true');
-
-  $('searchInput').value='';
-
-  searchTerm='';
-
-  renderProducts();
-});
-
-$('searchInput').addEventListener('input',e=>{
-  searchTerm=e.target.value;
-
-  activeFilter='All';
-
-  document.querySelectorAll('.filter-pill').forEach(x=>
-    x.classList.toggle('active',x.dataset.filter==='All')
+  $('searchPanel').setAttribute(
+    'aria-hidden',
+    'false'
   );
 
+  $('searchInput').focus();
+
+});
+
+$('searchClose').addEventListener('click', () => {
+
+  $('searchPanel').classList.remove('open');
+
+  $('searchPanel').setAttribute(
+    'aria-hidden',
+    'true'
+  );
+
+  $('searchInput').value = '';
+
+  searchTerm = '';
+
   renderProducts();
 
-  document.querySelector('#shop').scrollIntoView({
-    behavior:'smooth'
-  });
 });
 
-// SLIDESHOW CONTROLS
+$('searchInput').addEventListener('input', e => {
 
-$('prevSlide').addEventListener('click',()=>{
-  showSlide(slideIndex-1);
-  startSlides();
-});
+  searchTerm = e.target.value;
 
-$('nextSlide').addEventListener('click',()=>{
-  showSlide(slideIndex+1);
-  startSlides();
-});
+  activeFilter = 'All';
 
-$('slideDots').addEventListener('click',e=>{
-  const i=[...$('slideDots').children].indexOf(e.target);
+  document.querySelectorAll('.filter-pill').forEach(item => {
 
-  if(i>=0){
-    showSlide(i);
-    startSlides();
-  }
-});
-
-// CATEGORY CARDS
-
-document.querySelectorAll('.category-card').forEach(card=>
-  card.addEventListener('click',()=>{
-    activeFilter=card.dataset.category;
-
-    document.querySelectorAll('.filter-pill').forEach(x=>
-      x.classList.toggle('active',x.dataset.filter===activeFilter)
+    item.classList.toggle(
+      'active',
+      item.dataset.filter === 'All'
     );
 
-    renderProducts();
-  })
-);
+  });
 
-// MOBILE NAVIGATION
+  renderProducts();
 
-$('mobileMenu').addEventListener('click',()=>{
-  const open=$('mainNav').classList.toggle('open');
-
-  $('mobileMenu').setAttribute('aria-expanded',String(open));
 });
 
-document.querySelectorAll('.main-nav a').forEach(a=>
-  a.addEventListener('click',()=>{
+// ============================================
+// SLIDESHOW NAVIGATION
+// ============================================
+
+$('prevSlide').addEventListener('click', () => {
+
+  showSlide(slideIndex - 1);
+
+  startSlides();
+
+});
+
+$('nextSlide').addEventListener('click', () => {
+
+  showSlide(slideIndex + 1);
+
+  startSlides();
+
+});
+
+$('slideDots').addEventListener('click', e => {
+
+  const index = [
+    ...$('slideDots').children
+  ].indexOf(e.target);
+
+  if (index >= 0) {
+
+    showSlide(index);
+
+    startSlides();
+
+  }
+
+});
+
+// ============================================
+// CATEGORY CARD NAVIGATION
+// ============================================
+
+document.querySelectorAll('.category-card').forEach(card => {
+
+  card.addEventListener('click', () => {
+
+    activeFilter = card.dataset.category;
+
+    document.querySelectorAll('.filter-pill').forEach(item => {
+
+      item.classList.toggle(
+        'active',
+        item.dataset.filter === activeFilter
+      );
+
+    });
+
+    renderProducts();
+
+  });
+
+});
+
+// ============================================
+// MOBILE NAVIGATION
+// ============================================
+
+$('mobileMenu').addEventListener('click', () => {
+
+  const open =
+    $('mainNav').classList.toggle('open');
+
+  $('mobileMenu').setAttribute(
+    'aria-expanded',
+    String(open)
+  );
+
+});
+
+document.querySelectorAll('.main-nav a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
     $('mainNav').classList.remove('open');
 
-    $('mobileMenu').setAttribute('aria-expanded','false');
-  })
-);
+    $('mobileMenu').setAttribute(
+      'aria-expanded',
+      'false'
+    );
 
-// NEWSLETTER
+  });
 
-$('newsletterForm').addEventListener('submit',e=>{
+});
+
+// ============================================
+// NEWSLETTER FORM
+// ============================================
+
+$('newsletterForm').addEventListener('submit', e => {
+
   e.preventDefault();
 
-  $('newsletterMessage').textContent=
+  $('newsletterMessage').textContent =
     'Thanks for joining the Verdant list! (Demo only)';
 
   e.currentTarget.reset();
+
 });
 
+// ============================================
 // KEYBOARD CONTROLS
+// ============================================
 
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){
+document.addEventListener('keydown', e => {
+
+  if (e.key === 'Escape') {
+
     closeCart();
 
     closeModal('modalBackdrop');
@@ -514,16 +1057,33 @@ document.addEventListener('keydown',e=>{
 
     $('searchPanel').classList.remove('open');
 
+    $('searchPanel').setAttribute(
+      'aria-hidden',
+      'true'
+    );
+
     $('mainNav').classList.remove('open');
+
+    $('mobileMenu').setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
   }
+
 });
 
+// ============================================
 // INITIALIZE WEBSITE
+// ============================================
 
-$('year').textContent=new Date().getFullYear();
+$('year').textContent =
+  new Date().getFullYear();
 
 renderProducts();
 
 renderCart();
+
+showSlide(0);
 
 startSlides();
