@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123d32" />
+  <meta name="description" content="Verdant — a thoughtful place to shop everyday wellness essentials." />
+  <title>Verdant — Everyday Wellness, Made Simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">A little more care in every order <span>•</span> Free delivery on orders over $75</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Verdant home"><span class="brand-mark">v.</span><span>verdant<span class="brand-dot">.</span></span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#story">Our approach</a><a href="#track">Track order</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="cart-button" id="cartOpen" aria-label="Open cart">Bag <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-label="Featured collection">
+      <div class="hero-slides" id="heroSlides">
+        <article class="hero-slide active" style="--hero-bg:linear-gradient(115deg,#e6eee3 0%,#f4f1e7 58%,#d6e3d6 100%)">
+          <div class="hero-copy"><p class="eyebrow">A BETTER EVERYDAY RITUAL</p><h1>Small habits.<br><em>Feel-good</em> days.</h1><p class="hero-text">Thoughtful wellness essentials for the routines that make you, you.</p><a class="button button-dark" href="#shop">Explore the collection <span>↗</span></a><p class="hero-note">Considered ingredients. Everyday essentials.</p></div>
+          <div class="hero-art art-one"><div class="sun-disc"></div><div class="hero-bottle bottle-a"><small>VERDANT</small><b>DAILY<br>GREENS</b><span>30 servings</span></div><div class="hero-bottle bottle-b"><small>VERDANT</small><b>CALM<br>BLEND</b><span>Botanical mix</span></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div></div>
+        </article>
+        <article class="hero-slide" style="--hero-bg:linear-gradient(115deg,#f1e8dc 0%,#f7f1e9 58%,#e7d6c4 100%)">
+          <div class="hero-copy"><p class="eyebrow">YOUR MOMENT OF RESET</p><h1>Make room<br>for <em>you.</em></h1><p class="hero-text">Build a routine that feels good, with simple essentials chosen with care.</p><a class="button button-dark" href="#collections">Find your ritual <span>↗</span></a><p class="hero-note">Wellness that fits real life.</p></div>
+          <div class="hero-art art-two"><div class="sun-disc"></div><div class="hero-bottle bottle-c"><small>VERDANT</small><b>REST<br>RITUAL</b><span>Evening blend</span></div><div class="hero-bottle bottle-d"><small>VERDANT</small><b>DAILY<br>HYDRATE</b><span>Electrolyte mix</span></div><div class="flower-shape">✳</div></div>
+        </article>
+        <article class="hero-slide" style="--hero-bg:linear-gradient(115deg,#e5e9e1 0%,#f2f2e9 58%,#cbd8ca 100%)">
+          <div class="hero-copy"><p class="eyebrow">THE EVERYDAY EDIT</p><h1>Good things,<br><em>well chosen.</em></h1><p class="hero-text">Discover practical favourites for a more intentional approach to wellbeing.</p><a class="button button-dark" href="#shop">Shop bestsellers <span>↗</span></a><p class="hero-note">A thoughtful edit from Verdant.</p></div>
+          <div class="hero-art art-three"><div class="sun-disc"></div><div class="hero-bottle bottle-e"><small>VERDANT</small><b>PURE<br>COLLAGEN</b><span>Daily sachets</span></div><div class="hero-bottle bottle-f"><small>VERDANT</small><b>GLOW<br>OIL</b><span>30 ml</span></div><div class="flower-shape">✳</div></div>
+        </article>
+      </div>
+      <div class="hero-controls"><div class="slide-dots" id="slideDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div><div class="slide-arrows"><button id="prevSlide" aria-label="Previous slide">←</button><button id="nextSlide" aria-label="Next slide">→</button></div></div>
+    </section>
+
+    <section class="trust-strip"><span>✳ Thoughtfully selected</span><span>◇ Simple everyday routines</span><span>↗ Delivery you can follow</span><span>♡ Here for your wellbeing</span></section>
+
+    <section class="section categories" id="collections"><div class="section-heading"><div><p class="eyebrow">FIND YOUR FEEL-GOOD</p><h2>Shop by <em>collection</em></h2></div><p>Start with what feels right for your routine.</p></div><div class="category-grid">
+      <a class="category-card cat-green" href="#shop" data-category="Daily wellness"><span class="category-number">01 / EVERYDAY</span><div class="category-illustration jar-illustration"></div><h3>Daily wellness</h3><span class="category-link">Explore collection ↗</span></a>
+      <a class="category-card cat-peach" href="#shop" data-category="Rest & reset"><span class="category-number">02 / UNWIND</span><div class="category-illustration moon-illustration">☾</div><h3>Rest & reset</h3><span class="category-link">Explore collection ↗</span></a>
+      <a class="category-card cat-lilac" href="#shop" data-category="Skin & care"><span class="category-number">03 / CARE</span><div class="category-illustration care-illustration"></div><h3>Skin & care</h3><span class="category-link">Explore collection ↗</span></a>
+    </div></section>
+
+    <section class="section shop-section" id="shop"><div class="section-heading"><div><p class="eyebrow">THE VERDANT EDIT</p><h2>Everyday <em>favourites</em></h2></div><a class="text-link" href="#shop">View all products ↗</a></div>
+      <div class="shop-toolbar"><div class="filter-pills" id="filterPills"><button class="filter-pill active" data-filter="All">All products</button><button class="filter-pill" data-filter="Daily wellness">Daily wellness</button><button class="filter-pill" data-filter="Rest & reset">Rest & reset</button><button class="filter-pill" data-filter="Skin & care">Skin & care</button></div><label class="sort-wrap">Sort by <select id="sortSelect"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story-section" id="story"><div class="story-visual"><div class="story-orbit orbit-one"></div><div class="story-orbit orbit-two"></div><div class="story-seal">THE<br>VERDANT<br>STANDARD</div><span class="story-spark">✳</span></div><div class="story-copy"><p class="eyebrow">A MORE THOUGHTFUL WAY</p><h2>Wellness should<br>feel <em>like yours.</em></h2><p>We believe the best routines are the ones that work for real life. That's why Verdant brings together considered everyday essentials, clear product information and a shopping experience that feels refreshingly simple.</p><a class="button button-outline" href="#shop">Meet your new favourites <span>↗</span></a></div></section>
+
+    <section class="review-section"><p class="eyebrow">KIND WORDS, SHARED</p><h2>A little love for <em>the little things.</em></h2><div class="review-grid"><blockquote>“The whole experience feels considered, from browsing to delivery. Such a lovely find.”<footer>— Jamie R. <span>★★★★★</span></footer></blockquote><blockquote>“Easy to shop, clear updates, and my order arrived beautifully packed.”<footer>— Morgan L. <span>★★★★★</span></footer></blockquote><blockquote>“I love having a few simple favourites in one place. The site is so easy to use.”<footer>— Alex T. <span>★★★★★</span></footer></blockquote></div><p class="demo-note">Sample testimonials for this website demo. Replace with verified customer reviews before launch.</p></section>
+
+    <section class="tracking-banner" id="track"><div><p class="eyebrow">YOUR ORDER, IN THE LOOP</p><h2>On its way to <em>you?</em></h2><p>Enter your order number to see the latest delivery update.</p></div><form id="trackingForm" class="tracking-form"><label class="sr-only" for="trackingInput">Order or tracking number</label><input id="trackingInput" placeholder="e.g. VRD-10482" required><button class="button button-dark" type="submit">Track order ↗</button><small>Demo tracking: try <b>VRD-10482</b></small></form></section>
+
+    <section class="newsletter"><div><p class="eyebrow">A NOTE FROM VERDANT</p><h2>Good things, <em>in your inbox.</em></h2><p>New arrivals, thoughtful reads and little reasons to feel good.</p></div><form id="newsletterForm"><label class="sr-only" for="emailInput">Email address</label><input id="emailInput" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">Join us ↗</button></form><p class="newsletter-message" id="newsletterMessage" aria-live="polite"></p></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-top"><a class="brand brand-light" href="#home"><span class="brand-mark">v.</span><span>verdant<span class="brand-dot">.</span></span></a><p>Everyday wellness, made simple.</p><div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our approach</a><a href="#track">Track order</a><a href="mailto:hello@example.com">Contact</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Verdant. Demo storefront.</span><span>Privacy · Terms · Shipping</span><span>Made for everyday living.</span></div></footer>
+
+  <div class="search-panel" id="searchPanel" aria-hidden="true"><div class="search-inner"><input id="searchInput" placeholder="Search products..." aria-label="Search products"><button id="searchClose" aria-label="Close search">✕</button></div><p>Try “daily”, “rest” or “care”.</p></div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-button" id="cartClose" aria-label="Close cart">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><div>♡</div><h3>Your bag is taking a breather.</h3><p>Add something lovely to get started.</p><button class="button button-outline" id="continueShopping">Explore products</button></div><div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><b id="cartSubtotal">$0.00</b></div><p>Shipping and taxes calculated at checkout.</p><button class="button button-dark full-button" id="checkoutOpen">Continue to checkout ↗</button></div></aside>
+
+  <div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="close-button modal-close" id="checkoutClose" aria-label="Close checkout">✕</button><p class="eyebrow">ALMOST YOURS</p><h2 id="checkoutTitle">Delivery <em>details.</em></h2><p class="modal-intro">Tell us where to send your order. This demo does not collect or process real payments.</p><form id="checkoutForm" class="checkout-form"><div class="form-row"><label>First name<input name="firstName" required autocomplete="given-name"></label><label>Last name<input name="lastName" required autocomplete="family-name"></label></div><label>Email address<input name="email" type="email" required autocomplete="email"></label><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><label>Delivery address<input name="address" required autocomplete="street-address"></label><div class="form-row"><label>City<input name="city" required autocomplete="address-level2"></label><label>Postal code<input name="postal" required autocomplete="postal-code"></label></div><label>Delivery notes <span class="optional">(optional)</span><textarea name="notes" rows="2" placeholder="Anything our courier should know?"></textarea></label><div class="checkout-total"><span>Order total</span><b id="checkoutTotal">$0.00</b></div><button class="button button-dark full-button" type="submit">Place demo order ↗</button><p class="secure-note">🔒 Demo checkout · No payment is taken</p></form></section></div>
+
+  <div class="modal-backdrop" id="trackingModalBackdrop"><section class="modal tracking-modal" role="dialog" aria-modal="true" aria-labelledby="trackingTitle"><button class="close-button modal-close" id="trackingClose" aria-label="Close tracking">✕</button><p class="eyebrow">DELIVERY UPDATE</p><h2 id="trackingTitle">Your order is <em>in motion.</em></h2><div id="trackingResult"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
